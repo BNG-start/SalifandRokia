@@ -35,14 +35,15 @@
             margin-bottom: 20px;
             display: flex;
             justify-content: center;
-            width: 80%;
+            width: 100%;
         }
 
+        /* Ajuster la taille de la vidéo pour les mobiles */
         .video-container video {
-            width: 100%;  /* Prendre toute la largeur du conteneur */
-            max-width: 90%; /* S'assurer qu'il ne dépasse pas 90% */
+            width: 100%; /* Prendre toute la largeur de l'écran */
             height: auto;
-            aspect-ratio: 16 / 9; /* Assurer que la vidéo a un format 16:9 */
+            max-width: 100%; /* Limite à 100% de la largeur */
+            aspect-ratio: 16 / 9; /* Maintenir un ratio 16:9 */
             border-radius: 10px;
         }
 
@@ -70,19 +71,35 @@
             50% { transform: scale(1.2); }
             100% { transform: scale(1); }
         }
+
+        /* Pour les petits écrans comme les téléphones */
+        @media (max-width: 768px) {
+            .video-container video {
+                max-width: 90%; /* Ajuste la largeur à 90% sur les petits écrans */
+            }
+
+            .audio-player audio {
+                width: 90%; /* Rendre l'audio un peu plus large sur les petits écrans */
+            }
+
+            .heart {
+                font-size: 40px; /* Réduire la taille du cœur sur mobile */
+            }
+        }
+
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Vidéo -->
+        <!-- Vidéo qui démarre automatiquement et se joue en boucle -->
         <div class="video-container">
-            <video autoplay loop>
+            <video id="video" autoplay loop controls>
                 <source src="videocouple.mp4" type="video/mp4">
                 Votre navigateur ne prend pas en charge la lecture de vidéos.
             </video>
         </div>
 
-        <!-- Audio -->
+        <!-- Audio qui démarre en même temps que la vidéo -->
         <div class="audio-player">
             <audio autoplay loop>
                 <source src="videocouple.mp3" type="audio/mp3">
